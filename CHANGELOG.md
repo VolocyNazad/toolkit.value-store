@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-25
+
+### Fixed
+
+- Ignore unknown YAML properties when loading settings files instead of failing with a deserialization error.
+
+### Security
+
+- Update YamlDotNet to 18.1.2 to address a known security vulnerability.
+
 ## [1.0.1] - 2026-09-14
 
 ### Added
