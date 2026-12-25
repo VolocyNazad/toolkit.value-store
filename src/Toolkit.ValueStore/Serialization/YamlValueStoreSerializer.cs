@@ -5,6 +5,10 @@ using YamlDotNet.Serialization.NamingConventions;
 namespace Toolkit.ValueStore.Serialization;
 
 /// <summary>Serializes value store files as YAML using camelCase naming.</summary>
+/// <remarks>
+/// Deserialization ignores YAML properties that do not match the target type, so settings files remain
+/// readable after properties are renamed or removed.
+/// </remarks>
 public sealed class YamlValueStoreSerializer : IValueStoreSerializer
 {
 	private readonly ISerializer _serializer = new SerializerBuilder()
@@ -12,6 +16,7 @@ public sealed class YamlValueStoreSerializer : IValueStoreSerializer
 		.Build();
 	private readonly IDeserializer _deserializer = new DeserializerBuilder()
 		.WithNamingConvention(CamelCaseNamingConvention.Instance)
+		.IgnoreUnmatchedProperties()
 		.Build();
 
 	/// <summary>Gets the YAML file extension.</summary>
@@ -27,5 +32,6 @@ public sealed class YamlValueStoreSerializer : IValueStoreSerializer
 	/// <typeparam name="T">The value type.</typeparam>
 	/// <param name="content">The YAML text.</param>
 	/// <returns>The deserialized value, or <see langword="null"/> when the text is empty.</returns>
+	/// <remarks>Properties present in the YAML but absent from <typeparamref name="T"/> are ignored.</remarks>
 	public T? Deserialize<T>(string content) => _deserializer.Deserialize<T>(content);
 }
