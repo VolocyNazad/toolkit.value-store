@@ -11,6 +11,7 @@ Toolkit.ValueStore — a service for storing typed settings in a file (YAML by d
 
 - `IValueStore<T>` — `CurrentValue`, `Update(Action<T> change)`, `OnChange(Action<T> listener)`.
 - Persistence to a file (the default serializer is `YamlValueStoreSerializer`, swappable via `IValueStoreSerializer`).
+- YAML deserialization ignores unknown properties, so settings files remain readable after properties are renamed or removed.
 - Atomic writes (temp file + `File.Replace`) and resilience to a temporarily locked file (retry with a pause).
 - Optional tracking of external file changes (`FileSystemWatcher` + polling) with subscriber notification via `OnChange`.
 - `IValueStoreNotificationSource.OnLoadFailed` — notifications about load/deserialization errors, replaying the last error to new subscribers.

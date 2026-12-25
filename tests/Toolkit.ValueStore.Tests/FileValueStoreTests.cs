@@ -49,6 +49,21 @@ public sealed class FileValueStoreTests : IDisposable
     }
 
     [Fact]
+    public void Unknown_yaml_properties_are_ignored()
+    {
+        Directory.CreateDirectory(_directory);
+        File.WriteAllText(
+            Path.Combine(_directory, "custom-settings.yml"),
+            "name: saved\ncount: 42\nobsolete: ignored");
+
+        using ServiceProvider provider = CreateProvider();
+        TestSettings value = provider.GetRequiredService<IValueStore<TestSettings>>().CurrentValue;
+
+        Assert.Equal("saved", value.Name);
+        Assert.Equal(42, value.Count);
+    }
+
+    [Fact]
     public void Current_value_is_a_snapshot()
     {
         using ServiceProvider provider = CreateProvider();
